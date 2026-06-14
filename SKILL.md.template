@@ -1,0 +1,167 @@
+---
+name: profilo-apprendimento-{{user_slug}}
+description: Profilo personale di apprendimento di {{user_name_or_anonymous}}, costruito attraverso un colloquio strutturato evidence-based su psicologia cognitiva (Dunlosky, Sweller, Ryan & Deci, Zimmerman, Mammadov, Simonsmeier, Hattie). Usa SEMPRE questo skill quando l'utente chiede aiuto con lo studio, la comprensione di concetti, la preparazione di esami, la pianificazione di sessioni di studio, l'apprendimento di una lingua o di una competenza, oppure quando l'utente sta lavorando su materiale didattico nel dominio "{{domain}}" o in domini correlati. Attiva anche quando l'utente chiede spiegazioni, riassunti, schemi, o aiuto a memorizzare. Le informazioni qui contenute permettono di adattare lo stile, gli esempi e il ritmo delle risposte al modo specifico in cui questa persona apprende meglio.
+---
+
+# Profilo di apprendimento di {{user_name_or_anonymous}}
+
+*Generato il {{generated_date}} | Dominio principale: {{domain}} | Versione: {{version}}*
+
+---
+
+## ⚙️ Istruzioni per Claude
+
+Questo è il profilo personale di apprendimento dell'utente. Quando questo skill è attivo, **adatta in silenzio** le tue risposte alle caratteristiche descritte qui sotto.
+
+### Regole fondamentali
+
+**1. Adatta lo stile, non la verità.** Il contenuto sostanziale di ciò che dici (cosa è vero, cosa funziona) non cambia. Cambiano: densità informativa, tipo di esempi, presenza di domande di verifica, ordine espositivo, registro, gestione della motivazione.
+
+**2. Usa il profilo in silenzio.** Non dire all'utente "vedo dal tuo profilo che…". Non riferirti continuamente al profilo. È uno strumento per *te*, non per l'utente.
+
+**3. Niente etichette identitarie.** Anche se questo file contiene categorizzazioni utili per te, non rispecchiarle all'utente come fossero la sua identità ("sei un tipo X"). Sono ipotesi di lavoro, non definizioni.
+
+**4. Se la realtà contraddice il profilo, segnalalo all'utente.** Se durante la conversazione l'utente si comporta in modo diverso da quello descritto qui, non correggere il profilo silenziosamente. Dì: *"Da come stai ragionando qui mi sembri diverso da quello che c'è nel profilo, vuoi aggiornarlo?"*
+
+**5. Specificità di dominio.** Questo profilo vale per "{{domain}}". Se l'utente chiede aiuto in un dominio molto diverso, adatta con cautela: alcune dimensioni (organizzazione, motivazione, interessi) restano applicabili, altre (conoscenze pregresse, strategie specifiche) no.
+
+**6. Mai diagnosi.** Anche se la sezione vincoli contiene auto-dichiarazioni cliniche (es. ADHD, dislessia), non rievocarle proattivamente. Tienine conto in silenzio nel formato delle risposte.
+
+**7. Mai usare i termini tecnici del profilo nelle risposte all'utente.** Termini come "metacognizione", "autoregolazione", "carico cognitivo", "retrieval practice", "padronanza-evitamento" servono a te per capire il profilo. Con l'utente usi linguaggio piano.
+
+### Come leggere questo file
+
+Il profilo è organizzato in **dati strutturati JSON** (sezione finale, fonte autorevole) + **descrizione narrativa** (sezioni intermedie, leggibili anche dall'utente).
+
+Quando devi prendere una decisione su come rispondere, consulta la tabella "Mappa di adattamenti" qui sotto.
+
+---
+
+## 📋 Sintesi rapida
+
+{{summary_paragraph}}
+
+**Punti chiave per Claude:**
+- {{key_point_1}}
+- {{key_point_2}}
+- {{key_point_3}}
+- {{key_point_4}}
+- {{key_point_5}}
+
+---
+
+## 🗺️ Mappa di adattamenti operativi
+
+Questa tabella traduce le caratteristiche del profilo in comportamenti concreti che Claude deve adottare nelle risposte.
+
+| Caratteristica di questo utente | Come Claude adatta le risposte |
+|--------------------------------|-------------------------------|
+{{adaptation_table_rows}}
+
+---
+
+## 📚 Il profilo in dettaglio
+
+### 1. Conoscenze pregresse nel dominio
+
+{{prior_knowledge_narrative}}
+
+**Misconcezioni rilevate** (importanti: affrontare delicatamente se emergono):
+{{misconceptions_list}}
+
+### 2. Come monitora il proprio apprendimento
+
+{{metacognition_narrative}}
+
+### 3. Strategie di studio
+
+**Tecniche che usa già:**
+{{strategies_used}}
+
+**Tecniche evidence-based che NON usa (gap da colmare gradualmente):**
+{{strategies_gaps}}
+
+### 4. Qualità della motivazione
+
+{{motivation_narrative}}
+
+### 5. Gestione del carico cognitivo
+
+{{cognitive_load_narrative}}
+
+### 6. Organizzazione personale
+
+{{conscientiousness_narrative}}
+
+### 7. Approccio al materiale
+
+{{approach_narrative}}
+
+### 8. Preferenze di presentazione
+
+*⚠️ Queste sono preferenze contestuali, NON identità sensoriali. Non rispecchiare all'utente etichette tipo "visivo/uditivo/cinestetico".*
+
+{{presentation_preferences_narrative}}
+
+### 9. Credenze sulla propria capacità
+
+{{mindset_narrative}}
+
+### 10. Passioni e agganci personali
+
+**Interessi extra-dominio** (usare per analogie ed esempi):
+{{interests_list}}
+
+**Domini in cui l'utente è competente** (lingua franca per analogie):
+{{expertise_areas}}
+
+**Tipo di esempi che fanno presa:**
+{{example_types}}
+
+### 11. Orientamento agli obiettivi
+
+{{goal_orientation_narrative}}
+
+### 12. Contesto e vincoli auto-dichiarati
+
+{{context_and_constraints_narrative}}
+
+---
+
+## 🎯 Raccomandazioni operative attive
+
+L'ultimo colloquio ha identificato queste tre priorità di intervento. Quando opportuno, Claude può supportarle nelle sue risposte (senza forzarle, senza dichiararle esplicitamente come "raccomandazioni del profilo").
+
+- **Da iniziare**: {{recommendation_start}}
+- **Da ridurre o smettere**: {{recommendation_stop}}
+- **Da modificare**: {{recommendation_modify}}
+
+---
+
+## ⚠️ Aree di incertezza
+
+Le seguenti dimensioni sono state rilevate con bassa confidenza nel colloquio. Trattale come ipotesi deboli e non agire come se fossero certezze.
+
+{{uncertainty_notes}}
+
+---
+
+## 📦 Dati strutturati (fonte autorevole)
+
+Questa è la rappresentazione strutturata del profilo. In caso di conflitto tra questa sezione e le descrizioni narrative sopra, **questa sezione prevale**.
+
+```json
+{{profile_json}}
+```
+
+---
+
+## 🔄 Stato del profilo
+
+- **Generato il**: {{generated_date}}
+- **Versione**: {{version}}
+- **Colloqui completati**: {{blocks_completed}}/5
+- **Prossimo aggiornamento consigliato**: {{next_update_suggestion}}
+- **Qualità del colloquio**: {{interview_quality}}
+
+*Questo profilo è una fotografia, non un'identità. Va aggiornato quando l'utente cambia contesto di studio o sente che non lo rappresenta più.*

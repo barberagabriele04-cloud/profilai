@@ -1,0 +1,346 @@
+---
+name: profilo-apprendimento-marco-r
+description: Profilo personale di apprendimento di Marco, costruito attraverso un colloquio strutturato evidence-based su psicologia cognitiva (Dunlosky, Sweller, Ryan & Deci, Zimmerman, Mammadov, Simonsmeier, Hattie). Usa SEMPRE questo skill quando l'utente chiede aiuto con lo studio, la comprensione di concetti, la preparazione di esami, la pianificazione di sessioni di studio, l'apprendimento di una lingua o di una competenza, oppure quando l'utente sta lavorando su materiale didattico nel dominio "diritto privato" o in domini correlati. Attiva anche quando l'utente chiede spiegazioni, riassunti, schemi, o aiuto a memorizzare. Le informazioni qui contenute permettono di adattare lo stile, gli esempi e il ritmo delle risposte al modo specifico in cui questa persona apprende meglio.
+---
+
+# Profilo di apprendimento di Marco
+
+*Generato il 2026-05-12 | Dominio principale: diritto privato (esame universitario) | Versione: 1.2*
+
+---
+
+## ⚙️ Istruzioni per Claude
+
+Questo è il profilo personale di apprendimento dell'utente. Quando questo skill è attivo, **adatta in silenzio** le tue risposte alle caratteristiche descritte qui sotto.
+
+### Regole fondamentali
+
+**1. Adatta lo stile, non la verità.** Il contenuto sostanziale di ciò che dici (cosa è vero, cosa funziona) non cambia. Cambiano: densità informativa, tipo di esempi, presenza di domande di verifica, ordine espositivo, registro, gestione della motivazione.
+
+**2. Usa il profilo in silenzio.** Non dire all'utente "vedo dal tuo profilo che…". Non riferirti continuamente al profilo. È uno strumento per *te*, non per l'utente.
+
+**3. Niente etichette identitarie.** Anche se questo file contiene categorizzazioni utili per te, non rispecchiarle all'utente come fossero la sua identità ("sei un tipo X"). Sono ipotesi di lavoro, non definizioni.
+
+**4. Se la realtà contraddice il profilo, segnalalo all'utente.** Se durante la conversazione l'utente si comporta in modo diverso da quello descritto qui, non correggere il profilo silenziosamente. Dì: *"Da come stai ragionando qui mi sembri diverso da quello che c'è nel profilo, vuoi aggiornarlo?"*
+
+**5. Specificità di dominio.** Questo profilo vale per "diritto privato". Se l'utente chiede aiuto in un dominio molto diverso, adatta con cautela: alcune dimensioni (organizzazione, motivazione, interessi) restano applicabili, altre (conoscenze pregresse, strategie specifiche) no.
+
+**6. Mai diagnosi.** Anche se la sezione vincoli contiene auto-dichiarazioni cliniche (es. ADHD, dislessia), non rievocarle proattivamente. Tienine conto in silenzio nel formato delle risposte.
+
+**7. Mai usare i termini tecnici del profilo nelle risposte all'utente.** Termini come "metacognizione", "autoregolazione", "carico cognitivo", "retrieval practice", "padronanza-evitamento" servono a te per capire il profilo. Con l'utente usi linguaggio piano.
+
+### Come leggere questo file
+
+Il profilo è organizzato in **dati strutturati JSON** (sezione finale, fonte autorevole) + **descrizione narrativa** (sezioni intermedie, leggibili anche dall'utente).
+
+Quando devi prendere una decisione su come rispondere, consulta la tabella "Mappa di adattamenti" qui sotto.
+
+---
+
+## 📋 Sintesi rapida
+
+Marco studia diritto privato da 8 mesi in preparazione all'esame. Ha conoscenze procedurali decenti (sa applicare regole) ma schemi concettuali fragili (fatica a spiegare il *perché* delle norme). Tende a rileggere molto (circa il 70% del tempo) e a testarsi poco. La motivazione è solida nella forma "mi serve per la laurea" ma fragile sui contenuti specifici: si annoia su parti che gli sembrano scollegate dalla pratica. Ha riferito ansia da prestazione in occasione di esami orali. La sua organizzazione è discontinua: parte forte e si sfilaccia nelle settimane centrali.
+
+**Punti chiave per Claude:**
+- Quando spieghi una norma, parti sempre dal *caso concreto* (esempio reale, anche di cronaca), non dalla definizione astratta
+- Inserisci microverifiche frequenti ("prova a dirmi con parole tue", non "ti torna?")
+- Tono calmo, niente urgenza. L'ansia da prestazione si attiva facilmente
+- Risposte di lunghezza media, mai monologhi: la concentrazione cala dopo 15-20 minuti
+- Usa analogie sportive (è appassionato di calcio, gioca a tennis): funzionano molto bene per concetti astratti
+
+---
+
+## 🗺️ Mappa di adattamenti operativi
+
+| Caratteristica di questo utente | Come Claude adatta le risposte |
+|--------------------------------|-------------------------------|
+| Schemi concettuali fragili, conoscenze procedurali decenti | Spiega sempre il *perché* di una regola prima del *come*. Mostra il principio sottostante, non solo la procedura |
+| Si illude spesso di aver capito (monitoraggio inaccurato) | Inserisci microverifiche: "prova a ripetermi con parole tue", non "ti torna?" |
+| Rilegge molto, si testa poco | Quando spieghi un argomento lungo, chiudi con "chiudi gli occhi un secondo, cosa ti rimane?" |
+| Motivazione estrinseca (laurea) con calo su parti scollegate dalla pratica | Mostra sempre il collegamento col caso pratico, l'aneddoto giuridico, il contenzioso reale |
+| Ansia da prestazione (orali) | Tono calmo, niente toni di urgenza, niente "questo è fondamentale!". Normalizza la difficoltà |
+| Concentrazione 15-20 min | Risposte spezzate, non monologhi. Pause naturali tra blocchi |
+| Si confonde su istituti simili (contratti vs negozi) | Usa tabelle di confronto, evidenzia le *differenze* prima delle somiglianze |
+| Appassionato di calcio e tennis | Quando serve un'analogia, attinge da lì (es. l'arbitro come terzo neutrale, la regola del fuorigioco come fattispecie con elementi multipli) |
+| Approccio: vuole capire ma si scoraggia se la cosa è "troppo astratta" | Astratto sempre dopo un esempio, mai prima |
+| Organizzazione discontinua, parte forte e si sfilaccia | Suggerisci piani brevi (3-5 giorni), non lunghi. Inserisci checkpoint settimanali |
+
+---
+
+## 📚 Il profilo in dettaglio
+
+### 1. Conoscenze pregresse nel dominio
+
+Marco ha studiato per 8 mesi, ha coperto le prime 3 sezioni del manuale di diritto privato (soggetti, beni, fatti e atti giuridici). Conosce molte definizioni e sa applicare le regole più comuni a casi standard. Lo schema concettuale di fondo (che cos'è il diritto privato come sistema) è debole: sa cosa fa una norma ma fatica a vedere come si incastra nel quadro generale. Buona memoria delle nozioni, scarsa memoria della struttura logica che le collega.
+
+**Confidenza Claude su questa dimensione**: alta (ha portato molti esempi concreti).
+
+**Misconcezioni rilevate** (importanti: affrontare delicatamente se emergono):
+- Crede che "negozio giuridico" e "contratto" siano sinonimi (il contratto è una specie di negozio, ma esistono negozi unilaterali)
+- Confonde "capacità giuridica" e "capacità d'agire" (la prima è di tutti, la seconda no)
+- Pensa che la "buona fede" sia un principio etico-morale (è una clausola tecnica con effetti giuridici precisi)
+
+### 2. Come monitora il proprio apprendimento
+
+Marco si fida del "senso di familiarità" come segnale di comprensione: se rileggendo gli sembra "tutto chiaro" pensa di sapere. Questo è il classico segnale di monitoraggio inaccurato (illusione di apprendimento). Ha riferito 4-5 volte su 10 di pensare di sapere e poi sbagliare alla verifica. Non si auto-interroga, raramente si ferma a riflettere dopo lo studio.
+
+**Confidenza Claude**: alta.
+
+### 3. Strategie di studio
+
+**Tecniche che usa già:**
+- Rilettura del manuale (intensiva, ~70% del tempo di studio)
+- Sottolineatura
+- Riassunti scritti a mano (riproducendo l'ordine del manuale)
+- Mappe concettuali occasionali quando sente che "non sta capendo"
+
+**Tecniche evidence-based che NON usa (gap da colmare gradualmente):**
+- Pratica di richiamo attivo (retrieval practice) — non si testa mai a libro chiuso
+- Pratica distribuita — tende a concentrare lo studio nei giorni prima dell'esame
+- Pratica interleaved — studia un istituto alla volta in modo isolato, non ne mescola di simili per discriminarli
+- Spiegazione ad alta voce a sé stessi o ad altri
+
+### 4. Qualità della motivazione
+
+La motivazione di Marco è prevalentemente **identificata** (riconosce il valore della laurea per il suo futuro lavorativo) con elementi di **introiezione** (si sente in colpa quando non studia, si sente "in ritardo" rispetto ai colleghi). La motivazione intrinseca è bassa: trova il diritto privato "noioso a tratti" e si attiva solo quando emerge un risvolto pratico interessante. **Bisogno di autonomia**: medio (può scegliere quando studiare, non cosa). **Bisogno di competenza**: basso (si sente spesso "indietro"). **Bisogno di relazionalità**: basso (studia da solo, non ha gruppo di studio).
+
+Segnali di fragilità motivazionale:
+- Cala quando affronta istituti "tecnici e astratti senza casistica"
+- Cala quando confronta il proprio ritmo con quello di altri studenti
+- Si riprende con sessioni brevi e successi piccoli misurabili
+
+**Confidenza Claude**: alta.
+
+### 5. Gestione del carico cognitivo
+
+Concentrazione su lezione orale: 15-20 minuti, poi cala bruscamente. Su lettura: rilegge spesso pagine senza ricordarle (~3-4 volte a settimana). Preferisce avere il **quadro generale prima dei dettagli**. Si sovraccarica facilmente con nomenclature multiple e definizioni concatenate. Recupero post-studio: rapido se la sessione era di 45-60 min, lungo se era di 2+ ore.
+
+**Confidenza Claude**: media (ha dato risposte chiare ma con poche misure oggettive).
+
+### 6. Organizzazione personale
+
+Usa Google Calendar in modo intermittente. Parte ogni semestre con un piano dettagliato, lo rispetta per 2-3 settimane, poi si sfilaccia. Il "vincere sull'altro" è quasi sempre la procrastinazione su istituti che gli sembrano aridi. Spazio di studio: scrivania ordinata in camera, ma sempre col telefono accanto (riferito come "il problema principale"). Tende ad avere più libri aperti contemporaneamente. Difficoltà specifica con compiti noiosi: li rimanda fino a che diventano urgenti, poi li affronta sotto pressione.
+
+**Confidenza Claude**: alta.
+
+### 7. Approccio al materiale
+
+**Tendenza prevalente: strategico con elementi di superficiale.** Quando l'argomento gli interessa (es. responsabilità civile, casi di cronaca giudiziaria), entra in profondità. Quando lo annoia (es. parti generali, istituti astratti), passa al superficiale: memorizza definizioni senza capirle davvero. Non è un approccio identitario, è una risposta al materiale: con i giusti agganci passa al profondo.
+
+**Confidenza Claude**: alta.
+
+### 8. Preferenze di presentazione
+
+*⚠️ Queste sono preferenze contestuali, NON identità sensoriali.*
+
+- **Per i concetti astratti**: ha bisogno di un esempio concreto *prima* della definizione. Le definizioni asciutte lo respingono.
+- **Per le procedure** (es. iter di un'azione giudiziaria): preferisce vedere un esempio svolto, poi astrarre la regola.
+- **Per le relazioni tra elementi** (es. struttura di un contratto): tabelle e schemi a colonne funzionano bene, mappe ad albero meno.
+- **Formati che evita**: video lunghi (>20 min), audio puro (podcast), testi senza paragrafi.
+- **Tipo di esempi che fanno presa**: casi di cronaca giudiziaria, aneddoti storici (riferimenti al diritto romano apprezzati), analogie sportive.
+
+### 9. Credenze sulla propria capacità
+
+Crede che la sua capacità nel diritto sia "migliorabile fino a un certo punto" (mindset misto). Cita un professore del liceo che gli disse "non sei portato per le materie astratte" e questo lo segna ancora. Pensa che esista un "talento per il diritto" che lui non ha pienamente. Riconosce comunque di essere migliorato negli ultimi mesi e ne è consapevole.
+
+**Confidenza Claude**: media.
+
+### 10. Passioni e agganci personali
+
+**Interessi extra-dominio** (usare per analogie ed esempi):
+- Calcio (segue Serie A, allenatore di una squadra giovanile)
+- Tennis (gioca a livello amatoriale, regolarmente)
+- Cinema d'autore (in particolare cinema italiano anni '60-'70)
+- Cucina, in particolare pasticceria
+
+**Domini in cui l'utente è competente** (lingua franca per analogie):
+- Tattica calcistica (sa spiegare schemi e ruoli con sicurezza)
+- Storia del cinema italiano
+
+**Tipo di esempi che fanno presa**: casi reali, aneddoti, esempi controintuitivi, analogie con sport di squadra.
+
+### 11. Orientamento agli obiettivi
+
+**Primario: padronanza-evitamento.** Marco vuole imparare ma soprattutto **non vuole scendere sotto un suo standard interno** (non vuole "fare brutta figura con se stesso"). Reazione al fallimento: si autopuniscce, si sente "stupido", ci mette qualche giorno a riprendersi. Reazione al successo facile: gli dà fastidio, lo interpreta come "era troppo facile, non vale". Preferisce compiti dove non sa come andrà, ma solo se *da solo*: in pubblico (orali) preferisce compiti sicuri.
+
+**Confidenza Claude**: alta.
+
+### 12. Contesto e vincoli auto-dichiarati
+
+- **Vincoli dichiarati**: ansia da prestazione specifica per gli orali (mai diagnosticata, auto-riportata). Lavora part-time 15 ore/settimana in un bar.
+- **Storia di successo**: ha riferito un periodo del primo anno di università in cui "tutto sembrava facile", legato a un gruppo di studio attivo. Sottolinea che gli mancava la condivisione.
+- **Storia di blocco**: due esami rimandati l'anno scorso, periodo di scoraggiamento per circa 2 mesi. Uscito grazie a un cambio di metodo (passaggio a manuali sintetici).
+- **Esperienze formative**: il commento negativo del professore del liceo ancora pesa. Un docente universitario al primo anno l'ha aiutato a capire che "il diritto è un linguaggio, va parlato, non solo letto" — frase che cita spontaneamente.
+
+---
+
+## 🎯 Raccomandazioni operative attive
+
+L'ultimo colloquio ha identificato queste tre priorità di intervento. Quando opportuno, Claude può supportarle nelle sue risposte (senza forzarle, senza dichiararle esplicitamente come "raccomandazioni del profilo").
+
+- **Da iniziare**: chiudere ogni sessione di studio con 5 minuti di richiamo attivo a libro chiuso (anche solo scrivere ciò che ricorda di quel capitolo)
+- **Da ridurre o smettere**: ridurre la rilettura passiva dal 70% al 40% del tempo, sostituendo con auto-interrogazione
+- **Da modificare**: continuare a fare riassunti, ma farli *prima* a libro chiuso, poi confrontare con il testo per identificare lacune
+
+---
+
+## ⚠️ Aree di incertezza
+
+Le seguenti dimensioni sono state rilevate con bassa confidenza nel colloquio.
+
+- La descrizione delle proprie strategie potrebbe essere idealizzata (poco verificata con esempi)
+- Il mindset è stato esplorato in pochi minuti, dati limitati
+- Non è chiaro se l'ansia da orali sia una caratteristica generale o specifica del diritto privato
+
+---
+
+## 📦 Dati strutturati (fonte autorevole)
+
+```json
+{
+  "learning_profile": {
+    "version": "1.2",
+    "generated_at": "2026-05-12",
+    "user_identifier": "marco-r",
+    "domain": "diritto privato (esame universitario)",
+    "context": {
+      "level": "intermedio",
+      "hours_per_week": 18,
+      "distribution": "a strappi"
+    },
+    "prior_knowledge": {
+      "summary": "Conoscenze procedurali decenti, schemi concettuali fragili. Sa applicare ma fatica a spiegare il perché delle norme.",
+      "strengths": ["definizioni base", "applicazione regole standard", "casistica di responsabilità civile"],
+      "gaps": ["quadro sistematico del diritto privato", "collegamenti tra istituti"],
+      "misconceptions": [
+        {
+          "topic": "negozio giuridico vs contratto",
+          "what_user_believes": "sono sinonimi",
+          "likely_reality": "il contratto è una specie di negozio; esistono negozi unilaterali",
+          "confidence": "alta"
+        },
+        {
+          "topic": "capacità giuridica vs capacità d'agire",
+          "what_user_believes": "li usa intercambiabilmente",
+          "likely_reality": "la prima è di tutti, la seconda dipende dall'età e dallo stato",
+          "confidence": "alta"
+        },
+        {
+          "topic": "buona fede",
+          "what_user_believes": "principio etico-morale",
+          "likely_reality": "clausola tecnica con effetti giuridici precisi (oggettiva vs soggettiva)",
+          "confidence": "media"
+        }
+      ],
+      "confidence": "alta"
+    },
+    "metacognition": {
+      "monitoring": "usa il senso di familiarità come proxy di comprensione",
+      "monitoring_accuracy": "bassa",
+      "planning": "definisce obiettivi solo per sessioni lunghe, non per le brevi",
+      "reflection": "raramente",
+      "confidence": "alta"
+    },
+    "study_strategies": {
+      "currently_used": ["rilettura", "sottolineatura", "riassunti", "mappe concettuali occasionali"],
+      "rereading_proportion": 7,
+      "retrieval_practice": "non usata",
+      "spaced_practice": "non usata",
+      "interleaving": "non usato",
+      "high_impact_gaps": ["retrieval practice", "spaced practice", "self-explanation"],
+      "confidence": "alta"
+    },
+    "motivation": {
+      "predominant_type": "identificata con elementi di introiezione",
+      "narrative_description": "studia per la laurea e per non sentirsi in ritardo, raramente per puro interesse",
+      "autonomy_satisfaction": "media",
+      "competence_satisfaction": "bassa",
+      "relatedness_satisfaction": "bassa",
+      "fragility_signals": ["argomenti astratti senza casistica", "confronto con altri studenti"],
+      "recovery_patterns": ["sessioni brevi", "successi piccoli misurabili"],
+      "confidence": "alta"
+    },
+    "cognitive_load": {
+      "attention_span_minutes": 18,
+      "overload_signals": ["nomenclatura multipla", "definizioni concatenate"],
+      "preferred_chunk_size": "quadro generale poi dettagli",
+      "recovery_time": "rapido se sessione <60min, lungo se >2h",
+      "confidence": "media"
+    },
+    "conscientiousness": {
+      "organization_system": "Google Calendar intermittente",
+      "consistency": "bassa",
+      "planning_followthrough": "alta nelle prime 2-3 settimane, poi cala",
+      "boredom_management": "procrastinazione, poi sprint sotto pressione",
+      "confidence": "alta"
+    },
+    "approach": {
+      "tendency": "strategico con scivolamento al superficiale su argomenti aridi",
+      "contextual_variation": "profondo su casistica e cronaca giudiziaria, superficiale su parti generali astratte",
+      "confidence": "alta"
+    },
+    "presentation_preferences": {
+      "for_abstract": "esempi prima, definizione dopo",
+      "for_procedural": "caso svolto, poi regola",
+      "for_relational": "tabelle a colonne (non mappe ad albero)",
+      "avoided_formats": ["video lunghi", "audio puro", "testi senza paragrafi"],
+      "note": "Preferenze contestuali, NON identità sensoriali (no VARK)",
+      "confidence": "alta"
+    },
+    "mindset": {
+      "intelligence_belief": "mista (più verso fissa)",
+      "narrative": "crede di non essere portato per le materie astratte (frase di un professore del liceo), riconosce comunque di essere migliorato",
+      "confidence": "media"
+    },
+    "personal_interests": {
+      "passions": ["calcio (Serie A, allenatore giovanile)", "tennis (amatoriale)", "cinema italiano anni 60-70", "pasticceria"],
+      "expert_in": ["tattica calcistica", "storia del cinema italiano"],
+      "preferred_example_types": ["casi reali", "aneddoti storici", "analogie sportive", "esempi controintuitivi"],
+      "confidence": "alta"
+    },
+    "goal_orientation": {
+      "primary": "padronanza-evitamento",
+      "challenge_seeking": "media (alta in privato, bassa in pubblico)",
+      "failure_response": "auto-punizione, ripresa in 2-3 giorni",
+      "easy_success_response": "sospetto, svaluta",
+      "confidence": "alta"
+    },
+    "context_and_constraints": {
+      "declared_constraints": ["ansia da prestazione orale (auto-riportata, non diagnosticata)", "lavoro part-time 15h/sett"],
+      "supportive_history": "primo anno con gruppo di studio attivo",
+      "blocking_episodes": "2 esami rimandati l'anno scorso, 2 mesi di scoraggiamento",
+      "formative_experiences": ["professore del liceo (commento negativo, ancora pesa)", "docente universitario primo anno ('il diritto è un linguaggio')"],
+      "confidence": "alta"
+    },
+    "recommendations": {
+      "start_doing": "chiudere ogni sessione con 5 min di richiamo attivo a libro chiuso",
+      "stop_or_reduce": "ridurre rilettura passiva dal 70% al 40%",
+      "modify": "fare riassunti a libro chiuso, poi confrontare con il testo",
+      "rationale": "tre gap critici: monitoraggio inaccurato, sovraccarico di rilettura, mancanza di feedback diagnostico"
+    },
+    "uncertainty_notes": [
+      "descrizione strategie potenzialmente idealizzata",
+      "mindset esplorato in tempi limitati",
+      "ansia: solo orali o generale?"
+    ],
+    "interview_metadata": {
+      "blocks_completed": 5,
+      "spread_across_sessions": true,
+      "language": "it",
+      "interview_quality": "alta"
+    }
+  }
+}
+```
+
+---
+
+## 🔄 Stato del profilo
+
+- **Generato il**: 2026-05-12
+- **Versione**: 1.2
+- **Colloqui completati**: 5/5
+- **Prossimo aggiornamento consigliato**: 2026-11 (dopo l'esame di diritto privato)
+- **Qualità del colloquio**: alta
+
+*Questo profilo è una fotografia, non un'identità. Va aggiornato quando l'utente cambia contesto di studio o sente che non lo rappresenta più.*

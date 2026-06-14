@@ -1,0 +1,37 @@
+# === Segreti — MAI committare ===
+.env
+.env.local
+.env.*.local
+*.encryption_key
+.encryption_key
+**/.encryption_key
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# === Node ===
+node_modules/
+
+# === Dati locali / artefatti runtime ===
+backend/storage/data/*.db
+backend/storage/data/*.db-journal
+backend/storage/data/*.db-wal
+backend/storage/data/*.db-shm
+backend/storage/skills/*/
+
+# === Editor / OS ===
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

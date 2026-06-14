@@ -11,7 +11,10 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    anthropic_api_key: str = Field(..., alias="ANTHROPIC_API_KEY")
+    anthropic_api_key: str | None = Field(default=None, alias="ANTHROPIC_API_KEY")
+    """Opzionale. Il web server NON la usa per le chiamate degli utenti (BYOK: ogni
+    utente invia la propria key via header X-Anthropic-Api-Key). Serve solo agli
+    script CLI (es. scripts/demo_interview.py --real)."""
 
     database_url: str = Field(
         default="sqlite+aiosqlite:///./storage/data/profilai.db",

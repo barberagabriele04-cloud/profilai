@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import DbSession, LlmClientDep
+from app.api.deps import DbSession, UserLlmClientDep
 from app.db.models import ProfileVersion
 from app.llm.client import LLMClient
 from app.schemas.api import (
@@ -75,7 +75,7 @@ async def preview_registry(user_id: str, db: AsyncSession = DbSession) -> Profil
 async def generate(
     user_id: str,
     db: AsyncSession = DbSession,
-    client: LLMClient = LlmClientDep,
+    client: LLMClient = UserLlmClientDep,
 ) -> ProfileGenerateResponse:
     """Genera lo SKILL.md a partire dal registry corrente. Funziona anche su
     profili parziali (blocco 1-4 completati): la qualità sarà 'bassa' o 'media'."""
@@ -155,7 +155,7 @@ async def update_profile(
     user_id: str,
     payload: UpdateRequest,
     db: AsyncSession = DbSession,
-    client: LLMClient = LlmClientDep,
+    client: LLMClient = UserLlmClientDep,
 ) -> ProfileGenerateResponse:
     """Aggiornamento del profilo.
 

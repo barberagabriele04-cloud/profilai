@@ -808,6 +808,53 @@ button:focus-visible { outline: 1px solid var(--cyan); outline-offset: 3px; }
   max-width: 360px;
 }
 
+/* ===== BYOK API key panel ===== */
+.api-key-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  width: 100%;
+  max-width: 360px;
+}
+.api-key-input {
+  width: 100%;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 9px 12px;
+  transition: border-color 200ms var(--ease);
+}
+.api-key-input::placeholder { color: var(--ink-faint); }
+.api-key-input:focus-visible { outline: none; border-color: var(--cyan); }
+.btn-xs {
+  font-size: 10.5px;
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+}
+.api-key-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cyan);
+}
+.api-key-msg { text-align: center; }
+.api-key-msg.err { color: #ff9b8a; }
+.api-key-msg.ok { color: var(--cyan); }
+.api-key-note {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  text-align: center;
+  line-height: 1.5;
+}
+.api-key-note a { color: var(--ink-dim); text-decoration: underline; }
+.api-key-note a:hover { color: var(--cyan); }
+
 /* ===== Graph navigation HUD ===== */
 .graph-hud {
   position: fixed;

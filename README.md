@@ -16,8 +16,6 @@
 
 ## Quick start
 
-Ti serve solo **una API key Anthropic** (la generi su <https://console.anthropic.com/settings/keys>).
-
 ```bash
 git clone <questa-repo>
 cd profilai/backend
@@ -28,13 +26,27 @@ python -m venv .venv
 
 pip install -e ".[dev]"
 
-cp .env.example .env            # poi apri .env e incolla la tua ANTHROPIC_API_KEY
+cp .env.example .env            # va bene anche senza API key (vedi BYOK sotto)
 
 alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
 Apri **<http://localhost:8000/>** per la UI · **/docs** per Swagger · **/api/health** per l'health check.
+
+### API key — Bring Your Own Key (BYOK)
+
+profilai usa un modello **BYOK**: ogni utente inserisce la **propria** API key Anthropic
+direttamente dalla UI (scegli la modalità *reale · api* nella landing). La key:
+
+- vive **solo nel tuo browser** (`localStorage`) e viaggia in un header (`X-Anthropic-Api-Key`) a ogni chiamata;
+- **non viene mai salvata** dal server (né su disco né nel DB);
+- è usata solo per inoltrare le chiamate ad Anthropic, sotto il tuo account.
+
+Genera una key su <https://console.anthropic.com/settings/keys>. Il server **non** usa
+mai una key propria per le chiamate degli utenti: chi ospita un'istanza pubblica non
+paga per gli altri. La variabile `ANTHROPIC_API_KEY` in `.env` è **opzionale** e serve
+soltanto agli script CLI (`python -m scripts.demo_interview --real`).
 
 ### Provare senza spendere
 
@@ -48,7 +60,7 @@ Un colloquio completo costa **~$0.95** (con prompt caching attivo). C'è una sog
 
 | Variabile | Default | Note |
 |-----------|---------|------|
-| `ANTHROPIC_API_KEY` | *(richiesto)* | La tua API key Anthropic |
+| `ANTHROPIC_API_KEY` | *(opzionale)* | Solo per script CLI. Il web server usa BYOK (key per-utente dalla UI) |
 | `DATABASE_URL` | SQLite locale | Postgres: `postgresql+asyncpg://...` |
 | `STORAGE_PATH` | `./storage/skills` | Dove vengono salvati i `SKILL.md` |
 | `ENCRYPTION_KEY_BASE64` | *(auto-generata)* | 32 byte base64. **In produzione** gestire via KMS/vault |

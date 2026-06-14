@@ -9,6 +9,7 @@
   'use strict';
 
   const STORAGE_KEY = 'profilai.user_id';
+  const API_KEY_STORAGE = 'profilai.api_key';
 
   function getUserId() {
     try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
@@ -20,6 +21,22 @@
     } catch (_) { /* ignore */ }
   }
 
+  // BYOK: la key vive solo nel browser e viaggia in un header a ogni chiamata.
+  // Non viene mai inviata al backend per essere salvata.
+  function getApiKey() {
+    try { return localStorage.getItem(API_KEY_STORAGE) || null; } catch (_) { return null; }
+  }
+  function setApiKey(key) {
+    try {
+      if (key) localStorage.setItem(API_KEY_STORAGE, key.trim());
+      else localStorage.removeItem(API_KEY_STORAGE);
+    } catch (_) { /* ignore */ }
+  }
+  function hasApiKey() {
+    const k = getApiKey();
+    return !!(k && k.trim());
+  }
+
   // Wrapper di fetch con timeout e parsing JSON sicuro.
   async function call(path, opts = {}) {
     const init = {
@@ -29,6 +46,11 @@
     if (opts.body !== undefined) {
       init.headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(opts.body);
+    }
+    // BYOK: allega la key dell'utente se presente (override possibile via opts.apiKey).
+    const apiKey = opts.apiKey !== undefined ? opts.apiKey : getApiKey();
+    if (apiKey && apiKey.trim()) {
+      init.headers['X-Anthropic-Api-Key'] = apiKey.trim();
     }
     let res;
     try {
@@ -43,7 +65,9 @@
     if (!res.ok) {
       const detail = (payload && (payload.detail || payload.message)) || res.statusText;
       const e = new Error(`HTTP ${res.status}: ${detail}`);
-      e.code = res.status === 402 ? 'BUDGET_EXCEEDED' : ('HTTP_' + res.status);
+      e.code = res.status === 402 ? 'BUDGET_EXCEEDED'
+        : res.status === 401 ? 'NO_API_KEY'
+        : ('HTTP_' + res.status);
       e.status = res.status;
       e.payload = payload;
       throw e;
@@ -107,6 +131,11 @@
   async function setMode(mock) {
     return await call('/api/config/mode', { method: 'POST', body: { mock: !!mock } });
   }
+  // Valida una key (senza salvarla lato server). Passa la key esplicitamente
+  // così si può validare prima di memorizzarla in localStorage.
+  async function validateKey(key) {
+    return await call('/api/config/validate-key', { method: 'POST', apiKey: key, body: {} });
+  }
 
   // ---------- Mapping: backend block (int 1-5) → frontend Bx ID ----------
   function backendBlockToFrontend(blockN) {
@@ -144,11 +173,12 @@
 
   window.API = {
     getUserId, setUserId,
+    getApiKey, setApiKey, hasApiKey,
     createSession, getSession,
     startInterview, sendMessage, pauseInterview, resumeInterview,
     previewProfile, getGraph, generateProfile, downloadUrl, listVersions,
     health,
-    getMode, setMode,
+    getMode, setMode, validateKey,
     backendBlockToFrontend, frontendBlockToBackend,
     pickRandomTraits,
     getQueryParam, isDemoMode,

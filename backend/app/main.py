@@ -1,8 +1,10 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from anthropic import AuthenticationError, PermissionDeniedError, RateLimitError
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api import config, interview, profile, sessions, users
@@ -35,6 +37,24 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(AuthenticationError)
+@app.exception_handler(PermissionDeniedError)
+async def _anthropic_auth_handler(request: Request, exc: Exception) -> JSONResponse:
+    # Non includere mai la key o il messaggio raw dell'SDK nella risposta/log.
+    return JSONResponse(
+        status_code=401,
+        content={"detail": "API key Anthropic non valida o senza permessi. Controlla la key inserita."},
+    )
+
+
+@app.exception_handler(RateLimitError)
+async def _anthropic_ratelimit_handler(request: Request, exc: Exception) -> JSONResponse:
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Limite di rate Anthropic raggiunto. Riprova tra poco."},
+    )
 
 
 @app.get("/api/health")

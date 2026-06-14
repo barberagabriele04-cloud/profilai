@@ -37,7 +37,7 @@ python -m venv .venv
 # source .venv/bin/activate     # Linux/Mac
 
 pip install -e ".[dev]"
-cp .env.example .env             # poi inserisci ANTHROPIC_API_KEY
+cp .env.example .env             # ANTHROPIC_API_KEY opzionale (BYOK: key per-utente dalla UI)
 
 alembic upgrade head
 uvicorn app.main:app --reload
@@ -51,7 +51,7 @@ uvicorn app.main:app --reload
 
 | Variabile | Default | Note |
 |-----------|---------|------|
-| `ANTHROPIC_API_KEY` | (richiesto) | API key Anthropic |
+| `ANTHROPIC_API_KEY` | (opzionale) | Solo per script CLI. Il web server usa BYOK: ogni utente invia la propria key via header `X-Anthropic-Api-Key`, mai salvata |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./storage/data/profilai.db` | Postgres: `postgresql+asyncpg://...` |
 | `STORAGE_PATH` | `./storage/skills` | Dove vengono salvati i `SKILL.md` |
 | `ENCRYPTION_KEY_BASE64` | (auto-generato la prima volta) | 32 byte base64. **In produzione** gestire via KMS/vault |

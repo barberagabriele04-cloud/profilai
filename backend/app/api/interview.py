@@ -5,7 +5,7 @@ import logging
 from fastapi import APIRouter, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import DbSession, LlmClientDep
+from app.api.deps import DbSession, UserLlmClientDep
 from app.core.settings import settings
 from app.llm.budget import BudgetExceeded
 from app.llm.client import LLMClient, SystemBlock
@@ -36,7 +36,7 @@ router = APIRouter(prefix="/api/interview", tags=["interview"])
 async def start_interview(
     user_id: str,
     db: AsyncSession = DbSession,
-    client: LLMClient = LlmClientDep,
+    client: LLMClient = UserLlmClientDep,
 ) -> InterviewStartResponse:
     """Inizia (o riprende) un colloquio.
 
@@ -97,7 +97,7 @@ async def post_message(
     user_id: str,
     payload: MessageRequest,
     db: AsyncSession = DbSession,
-    client: LLMClient = LlmClientDep,
+    client: LLMClient = UserLlmClientDep,
 ) -> MessageResponse:
     session = await get_active_session(db, user_id)
     if not session:
@@ -145,7 +145,7 @@ async def pause_interview(user_id: str, db: AsyncSession = DbSession) -> PauseRe
 async def resume_interview(
     user_id: str,
     db: AsyncSession = DbSession,
-    client: LLMClient = LlmClientDep,
+    client: LLMClient = UserLlmClientDep,
 ) -> InterviewStartResponse:
     """Alias di /start con semantica esplicita di ripresa."""
     return await start_interview(user_id=user_id, db=db, client=client)

@@ -40,8 +40,37 @@ function TopMark() {
 }
 
 // ---------- S1 Landing ----------
-function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode }) {
+function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode, apiKey, onSaveApiKey, onClearApiKey }) {
   const modeBadge = DEMO_MODE ? ' · demo' : (mode === 'mock' ? ' · mock' : '');
+  const [keyDraft, setKeyDraft] = useState('');
+  const [keyStatus, setKeyStatus] = useState(null); // null|'validating'|'valid'|'invalid'
+  const [keyMsg, setKeyMsg] = useState('');
+  const hasKey = !!(apiKey && apiKey.trim());
+
+  const handleSaveKey = async () => {
+    const k = keyDraft.trim();
+    if (!k) return;
+    setKeyStatus('validating'); setKeyMsg('verifico la key…');
+    try {
+      const r = await window.API.validateKey(k);
+      if (r && r.valid) {
+        onSaveApiKey(k);
+        setKeyDraft('');
+        setKeyStatus('valid'); setKeyMsg('key valida — salvata solo nel tuo browser');
+      } else {
+        setKeyStatus('invalid'); setKeyMsg((r && r.detail) || 'key non valida');
+      }
+    } catch (e) {
+      setKeyStatus('invalid'); setKeyMsg(e.message || 'errore di validazione');
+    }
+  };
+  const handleClearKey = () => {
+    onClearApiKey();
+    setKeyStatus(null); setKeyMsg(''); setKeyDraft('');
+  };
+
+  const startBlocked = !DEMO_MODE && (mode === null || (mode === 'real' && !hasKey));
+
   return (
     <>
       <div className="top-mark">
@@ -76,8 +105,49 @@ function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode }) 
                   ? 'caricamento modalità…'
                   : mode === 'mock'
                   ? 'risposte simulate, nessuna chiamata anthropic, ~$0'
-                  : 'chiamate reali a claude, ~$0.95 a colloquio'}
+                  : 'chiamate reali a claude con la tua key, ~$0.95 a colloquio'}
               </div>
+
+              {mode === 'real' && (
+                <div className="api-key-panel">
+                  {hasKey ? (
+                    <div className="api-key-saved mono-lc">
+                      <span>✓ key impostata (••••{(apiKey || '').slice(-4)})</span>
+                      <button type="button" className="btn-ghost btn-xs" onClick={handleClearKey}>cambia</button>
+                    </div>
+                  ) : (
+                    <>
+                      <input
+                        type="password"
+                        className="api-key-input"
+                        placeholder="sk-ant-..."
+                        value={keyDraft}
+                        autoComplete="off"
+                        spellCheck={false}
+                        onChange={(e) => setKeyDraft(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') handleSaveKey(); }}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-xs"
+                        onClick={handleSaveKey}
+                        disabled={!keyDraft.trim() || keyStatus === 'validating'}
+                      >
+                        {keyStatus === 'validating' ? 'verifico…' : 'usa questa key'}
+                      </button>
+                    </>
+                  )}
+                  {keyMsg && (
+                    <div className={'api-key-msg mono-lc ' + (keyStatus === 'invalid' ? 'err' : keyStatus === 'valid' ? 'ok' : '')}>
+                      {keyMsg}
+                    </div>
+                  )}
+                  <div className="api-key-note mono-lc">
+                    la tua key resta nel browser e viene inviata al server solo per chiamare Anthropic — mai salvata.{' '}
+                    <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">crea una key</a>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -85,7 +155,8 @@ function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode }) 
             <button
               className="btn btn-primary"
               onClick={onStart}
-              disabled={!DEMO_MODE && mode === null}
+              disabled={startBlocked}
+              title={startBlocked && mode === 'real' && !hasKey ? 'inserisci la tua API key per la modalità reale' : undefined}
             >
               comincia →
             </button>
@@ -441,6 +512,7 @@ function App() {
   const [profileMeta, setProfileMeta] = useState({ version: '1.0', quality: 'media' });
   const [errorBanner, setErrorBanner] = useState(null);
   const [backendMode, setBackendMode] = useState(null); // 'mock' | 'real' | null
+  const [apiKey, setApiKeyState] = useState(() => (window.API ? window.API.getApiKey() : null));
   const [interviewCompleted, setInterviewCompleted] = useState(false);
   const lastBlockRef = useRef(null);
 
@@ -475,6 +547,15 @@ function App() {
     window.API.getMode()
       .then(r => setBackendMode(r.mock ? 'mock' : 'real'))
       .catch(() => setBackendMode('real')); // fallback
+  }, []);
+
+  const handleSaveApiKey = useCallback((k) => {
+    window.API.setApiKey(k);
+    setApiKeyState(k);
+  }, []);
+  const handleClearApiKey = useCallback(() => {
+    window.API.setApiKey(null);
+    setApiKeyState(null);
   }, []);
 
   const handleChangeMode = useCallback(async (next) => {
@@ -962,7 +1043,7 @@ function App() {
         }}>{errorBanner}</div>
       )}
 
-      {screen === 'landing'    && <Landing    onStart={handleStart} onResume={handleResume} hasExistingSession={hasExistingSession || DEMO_MODE} mode={backendMode} onChangeMode={handleChangeMode} />}
+      {screen === 'landing'    && <Landing    onStart={handleStart} onResume={handleResume} hasExistingSession={hasExistingSession || DEMO_MODE} mode={backendMode} onChangeMode={handleChangeMode} apiKey={apiKey} onSaveApiKey={handleSaveApiKey} onClearApiKey={handleClearApiKey} />}
       {screen === 'onboarding' && <Onboarding onDone={handleOnboardingDone} />}
 
       {screen === 'colloquio' && (

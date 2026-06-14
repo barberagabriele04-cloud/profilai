@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Backend per profilazione dell'apprendimento — colloquio strutturato con Claude e generazione di SKILL.md personali"
 requires-python = ">=3.11"
 readme = "README.md"
-license = { text = "Proprietary" }
+license = { text = "MIT" }
 
 dependencies = [
     "anthropic>=0.40.0",

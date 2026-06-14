@@ -124,13 +124,7 @@
     return await call('/api/health');
   }
 
-  // ---------- Config / mode (mock vs API reale) ----------
-  async function getMode() {
-    return await call('/api/config/mode');
-  }
-  async function setMode(mock) {
-    return await call('/api/config/mode', { method: 'POST', body: { mock: !!mock } });
-  }
+  // ---------- Config / key validation ----------
   // Valida una key (senza salvarla lato server). Passa la key esplicitamente
   // così si può validare prima di memorizzarla in localStorage.
   async function validateKey(key) {
@@ -162,15 +156,6 @@
     return { sectionId: sec.id, sectionName: sec.name, traits: picked };
   }
 
-  // URL query helper
-  function getQueryParam(name) {
-    const url = new URL(window.location.href);
-    return url.searchParams.get(name);
-  }
-  function isDemoMode() {
-    return getQueryParam('demo') === '1' || getQueryParam('demo') === 'true';
-  }
-
   window.API = {
     getUserId, setUserId,
     getApiKey, setApiKey, hasApiKey,
@@ -178,9 +163,8 @@
     startInterview, sendMessage, pauseInterview, resumeInterview,
     previewProfile, getGraph, generateProfile, downloadUrl, listVersions,
     health,
-    getMode, setMode, validateKey,
+    validateKey,
     backendBlockToFrontend, frontendBlockToBackend,
     pickRandomTraits,
-    getQueryParam, isDemoMode,
   };
 })();

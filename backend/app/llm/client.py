@@ -239,7 +239,7 @@ async def _log_call(
 _default_client: LLMClient | None = None
 _runtime_mock_override: bool | None = None
 """Override runtime del flag mock_llm (None = usa settings.mock_llm).
-Modificato via POST /api/config/mode per cambiare modalità senza riavviare il server."""
+Usato solo da script CLI/test; il web server è solo-API (BYOK)."""
 
 
 def _mock_enabled() -> bool:
@@ -265,7 +265,7 @@ def get_llm_client() -> LLMClient:
             from app.llm.fake_client import MockLLMClient
 
             logger.warning(
-                "Using MockLLMClient (no API calls, $0 cost). Switch via POST /api/config/mode."
+                "Using MockLLMClient (no API calls, $0 cost) — solo per script CLI/test (MOCK_LLM=true)."
             )
             _default_client = MockLLMClient()  # type: ignore[assignment]
         else:

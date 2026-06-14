@@ -1,12 +1,9 @@
 // ===== profilai — React UI shell (S1 landing, S3 colloquio, S4 modal, S7 genesi, S8 file) =====
 //
-// Due modalità:
-//   - Default (production): chiama il backend FastAPI tramite window.API
-//   - ?demo=1 in URL: usa il vecchio script DEMO scripted (per screenshot, presentazioni)
+// L'app chiama il backend FastAPI tramite window.API. Ogni utente usa la PROPRIA
+// API key Anthropic (BYOK): inserita dalla landing, salvata solo nel browser.
 
 const { useState, useEffect, useRef, useCallback, useMemo } = React;
-
-const DEMO_MODE = window.API && window.API.isDemoMode();
 
 // ---------- Helpers ----------
 const fmt2 = (n) => String(n).padStart(2, '0');
@@ -40,8 +37,7 @@ function TopMark() {
 }
 
 // ---------- S1 Landing ----------
-function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode, apiKey, onSaveApiKey, onClearApiKey }) {
-  const modeBadge = DEMO_MODE ? ' · demo' : (mode === 'mock' ? ' · mock' : '');
+function Landing({ onStart, onResume, hasExistingSession, apiKey, onSaveApiKey, onClearApiKey }) {
   const [keyDraft, setKeyDraft] = useState('');
   const [keyStatus, setKeyStatus] = useState(null); // null|'validating'|'valid'|'invalid'
   const [keyMsg, setKeyMsg] = useState('');
@@ -69,12 +65,10 @@ function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode, ap
     setKeyStatus(null); setKeyMsg(''); setKeyDraft('');
   };
 
-  const startBlocked = !DEMO_MODE && (mode === null || (mode === 'real' && !hasKey));
-
   return (
     <>
       <div className="top-mark">
-        <span className="pulse"></span>profilai{modeBadge}
+        <span className="pulse"></span>profilai
       </div>
 
       <div className="landing">
@@ -84,87 +78,65 @@ function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode, ap
             una conversazione di un'ora<br/>per capire come impari
           </p>
 
-          {!DEMO_MODE && (
-            <div className="mode-toggle">
-              <div className="mode-group" role="radiogroup" aria-label="modalità di esecuzione">
-                <button
-                  type="button"
-                  className={'mode-opt' + (mode === 'mock' ? ' active' : '')}
-                  onClick={() => onChangeMode('mock')}
-                  disabled={mode === null}
-                >test · gratis</button>
-                <button
-                  type="button"
-                  className={'mode-opt' + (mode === 'real' ? ' active' : '')}
-                  onClick={() => onChangeMode('real')}
-                  disabled={mode === null}
-                >reale · api</button>
-              </div>
-              <div className="mode-hint mono-lc">
-                {mode === null
-                  ? 'caricamento modalità…'
-                  : mode === 'mock'
-                  ? 'risposte simulate, nessuna chiamata anthropic, ~$0'
-                  : 'chiamate reali a claude con la tua key, ~$0.95 a colloquio'}
-              </div>
+          <div className="mode-toggle">
+            <div className="mode-hint mono-lc">
+              chiamate reali a claude con la tua key · ~$0.95 a colloquio
+            </div>
 
-              {mode === 'real' && (
-                <div className="api-key-panel">
-                  {hasKey ? (
-                    <div className="api-key-saved mono-lc">
-                      <span>✓ key impostata (••••{(apiKey || '').slice(-4)})</span>
-                      <button type="button" className="btn-ghost btn-xs" onClick={handleClearKey}>cambia</button>
-                    </div>
-                  ) : (
-                    <>
-                      <input
-                        type="password"
-                        className="api-key-input"
-                        placeholder="sk-ant-..."
-                        value={keyDraft}
-                        autoComplete="off"
-                        spellCheck={false}
-                        onChange={(e) => setKeyDraft(e.target.value)}
-                        onKeyDown={(e) => { if (e.key === 'Enter') handleSaveKey(); }}
-                      />
-                      <button
-                        type="button"
-                        className="btn btn-xs"
-                        onClick={handleSaveKey}
-                        disabled={!keyDraft.trim() || keyStatus === 'validating'}
-                      >
-                        {keyStatus === 'validating' ? 'verifico…' : 'usa questa key'}
-                      </button>
-                    </>
-                  )}
-                  {keyMsg && (
-                    <div className={'api-key-msg mono-lc ' + (keyStatus === 'invalid' ? 'err' : keyStatus === 'valid' ? 'ok' : '')}>
-                      {keyMsg}
-                    </div>
-                  )}
-                  <div className="api-key-note mono-lc">
-                    la tua key resta nel browser e viene inviata al server solo per chiamare Anthropic — mai salvata.{' '}
-                    <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">crea una key</a>
-                  </div>
+            <div className="api-key-panel">
+              {hasKey ? (
+                <div className="api-key-saved mono-lc">
+                  <span>✓ key impostata (••••{(apiKey || '').slice(-4)})</span>
+                  <button type="button" className="btn-ghost btn-xs" onClick={handleClearKey}>cambia</button>
+                </div>
+              ) : (
+                <>
+                  <input
+                    type="password"
+                    className="api-key-input"
+                    placeholder="sk-ant-..."
+                    value={keyDraft}
+                    autoComplete="off"
+                    spellCheck={false}
+                    onChange={(e) => setKeyDraft(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') handleSaveKey(); }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-xs"
+                    onClick={handleSaveKey}
+                    disabled={!keyDraft.trim() || keyStatus === 'validating'}
+                  >
+                    {keyStatus === 'validating' ? 'verifico…' : 'usa questa key'}
+                  </button>
+                </>
+              )}
+              {keyMsg && (
+                <div className={'api-key-msg mono-lc ' + (keyStatus === 'invalid' ? 'err' : keyStatus === 'valid' ? 'ok' : '')}>
+                  {keyMsg}
                 </div>
               )}
+              <div className="api-key-note mono-lc">
+                la tua key resta nel browser e viene inviata al server solo per chiamare Anthropic — mai salvata.{' '}
+                <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">crea una key</a>
+              </div>
             </div>
-          )}
+          </div>
 
           <div className="brand-actions">
             <button
               className="btn btn-primary"
               onClick={onStart}
-              disabled={startBlocked}
-              title={startBlocked && mode === 'real' && !hasKey ? 'inserisci la tua API key per la modalità reale' : undefined}
+              disabled={!hasKey}
+              title={!hasKey ? 'inserisci la tua API key per cominciare' : undefined}
             >
               comincia →
             </button>
             <button
               className="btn-ghost"
               onClick={onResume}
-              disabled={!hasExistingSession && !DEMO_MODE}
-              style={!hasExistingSession && !DEMO_MODE ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
+              disabled={!hasExistingSession || !hasKey}
+              style={(!hasExistingSession || !hasKey) ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
             >
               ho già iniziato
             </button>
@@ -173,7 +145,7 @@ function Landing({ onStart, onResume, hasExistingSession, mode, onChangeMode, ap
       </div>
 
       <div className="landing-meta">
-        <div className="mono">v0.4 · italiano · evidence-based{DEMO_MODE ? ' · DEMO' : ''}</div>
+        <div className="mono">v0.4 · italiano · evidence-based</div>
         <a className="mono">cos'è</a>
       </div>
     </>
@@ -409,7 +381,7 @@ function ProfiloScreen({ quality, version, onReset, onDownload, onCopyPath, hove
             <button className="btn btn-primary" onClick={onDownload}>scarica SKILL.md ↓</button>
             <button className="btn" onClick={onCopyPath}>copia il percorso</button>
             <button className="btn-ghost" onClick={onReset} style={{ marginTop: 6 }}>
-              {DEMO_MODE ? 'ricomincia demo' : 'inizia un nuovo colloquio'}
+              inizia un nuovo colloquio
             </button>
           </div>
         </div>
@@ -455,27 +427,6 @@ function NodeDetail({ node, onClear, hasSelection }) {
   );
 }
 
-// ---------- Demo controller bar ----------
-function DemoBar({ step, total, screen, screenKey, demoIx, onPrev, onNext, onSkipScreen, onReset, hideStep }) {
-  const prevDisabled = screenKey === 'landing' || (screenKey === 'colloquio' && demoIx <= 0);
-  return (
-    <div className="demo-bar">
-      <span className="label">{DEMO_MODE ? 'DEMO' : 'DEV'}</span>
-      <span className="scene">{screen}</span>
-      {!hideStep && (
-        <>
-          <span className="sep">·</span>
-          <span><span className="step-num">{fmt2(step+1)}</span>/<span>{fmt2(total)}</span></span>
-        </>
-      )}
-      <button onClick={onPrev} disabled={prevDisabled}>← prev</button>
-      {DEMO_MODE && <button className="primary" onClick={onNext}>avanti →</button>}
-      {DEMO_MODE && <button onClick={onSkipScreen}>jump</button>}
-      <button onClick={onReset}>reset</button>
-    </div>
-  );
-}
-
 // ---------- Hover callout ----------
 function HoverCallout({ node }) {
   if (!node) return <div className="hover-callout"></div>;
@@ -493,7 +444,6 @@ function HoverCallout({ node }) {
 // ==============================================================
 function App() {
   const [screen, setScreen] = useState('landing');
-  const [demoIx, setDemoIx] = useState(-1);
   const [messages, setMessages] = useState([]);
   const [activeBlock, setActiveBlock] = useState(null);
   const [activeSection, setActiveSection] = useState(null);
@@ -511,7 +461,6 @@ function App() {
   const [hasExistingSession, setHasExistingSession] = useState(false);
   const [profileMeta, setProfileMeta] = useState({ version: '1.0', quality: 'media' });
   const [errorBanner, setErrorBanner] = useState(null);
-  const [backendMode, setBackendMode] = useState(null); // 'mock' | 'real' | null
   const [apiKey, setApiKeyState] = useState(() => (window.API ? window.API.getApiKey() : null));
   const [interviewCompleted, setInterviewCompleted] = useState(false);
   const lastBlockRef = useRef(null);
@@ -519,7 +468,6 @@ function App() {
   const graphHostRef = useRef(null);
   const graphRef = useRef(null);
   const transitionLockRef = useRef(false);
-  const appliedStepsRef = useRef(new Set());
 
   // Init graph once
   useEffect(() => {
@@ -530,23 +478,15 @@ function App() {
     });
   }, []);
 
-  // Check for existing session on mount (only in API mode)
+  // Check for existing session on mount
   useEffect(() => {
-    if (DEMO_MODE || !userId) return;
+    if (!userId) return;
     window.API.getSession(userId).then(s => {
       if (s && s.has_active_interview) setHasExistingSession(true);
     }).catch(() => {
       window.API.setUserId(null);
       setUserId(null);
     });
-  }, []);
-
-  // Fetch current backend mode (mock vs real)
-  useEffect(() => {
-    if (DEMO_MODE) return;
-    window.API.getMode()
-      .then(r => setBackendMode(r.mock ? 'mock' : 'real'))
-      .catch(() => setBackendMode('real')); // fallback
   }, []);
 
   const handleSaveApiKey = useCallback((k) => {
@@ -557,19 +497,6 @@ function App() {
     window.API.setApiKey(null);
     setApiKeyState(null);
   }, []);
-
-  const handleChangeMode = useCallback(async (next) => {
-    if (DEMO_MODE) return;
-    const prev = backendMode;
-    setBackendMode(next); // optimistic
-    try {
-      const r = await window.API.setMode(next === 'mock');
-      setBackendMode(r.mock ? 'mock' : 'real');
-    } catch (e) {
-      setBackendMode(prev);
-      setErrorBanner('Impossibile cambiare modalità: ' + e.message);
-    }
-  }, [backendMode]);
 
   const blockLabel = useMemo(() => {
     if (!activeBlock) return 'BLOCK 01';
@@ -582,68 +509,6 @@ function App() {
     const ix = window.SECTIONS.findIndex(s => s.id === activeSection) + 1;
     return 'SECTION ' + fmt2(ix);
   }, [activeSection]);
-
-  const demoTotal = window.DEMO.length;
-
-  // ========================================================================
-  //              DEMO MODE: scripted DEMO array (unchanged)
-  // ========================================================================
-  const applyStep = useCallback((ix, opts = {}) => {
-    if (ix < 0 || ix >= demoTotal) return;
-    if (appliedStepsRef.current.has(ix)) return;
-    appliedStepsRef.current.add(ix);
-    const step = window.DEMO[ix];
-    const g = graphRef.current;
-    setDemoIx(ix);
-
-    if (step.kind === 'start-block') {
-      setActiveBlock(step.block);
-      if (g) g.startBlock(step.block);
-      const ixBlock = window.BLOCKS.findIndex(b => b.id === step.block);
-      const blockName = window.BLOCKS[ixBlock].name;
-      setMessages(m => [...m, { role: 'assistant', text: `— ${blockName.toLowerCase()} —`, isMeta: true }]);
-    }
-
-    if (step.kind === 'assistant') {
-      if (opts.fast) {
-        setMessages(m => [...m, { role: 'assistant', text: step.text }]);
-      } else {
-        setTyping(true);
-        setTimeout(() => {
-          setTyping(false);
-          setMessages(m => [...m, { role: 'assistant', text: step.text }]);
-        }, 700);
-      }
-    }
-
-    if (step.kind === 'user') {
-      setMessages(m => [...m, { role: 'user', text: step.text }]);
-      setTurn(t => t + 1);
-      if (step.section) {
-        setActiveSection(step.section);
-        const sectionDef = window.SECTIONS.find(s => s.id === step.section);
-        if (g) g.germinate({
-          block: step.block || sectionDef?.block || activeBlock,
-          sectionId: step.section,
-          sectionName: sectionDef?.name,
-          traits: step.traits || [],
-        });
-      }
-    }
-
-    if (step.kind === 'block-complete') {
-      if (g) {
-        if (opts.fast) {
-          g.consolidateBlock(step.block);
-          setConsolidated(prev => { const n = new Set(prev); n.add(step.block); return n; });
-        } else {
-          g.consolidateBlock(step.block, () => {
-            setModal({ block: step.block, summary: step.summary, isFinal: !!step.isFinal });
-          });
-        }
-      }
-    }
-  }, [demoTotal, activeBlock]);
 
   // ========================================================================
   //              API MODE: real backend calls
@@ -674,12 +539,6 @@ function App() {
       if (activeSec) setActiveSection(activeSec.id);
     } catch (_) { /* graph sync è best-effort */ }
   }, [userId]);
-
-  // Compat: vecchia firma — ora deferisce al sync vero. Lasciato per
-  // non rompere callsites; non germina più traits random.
-  const visualGerminate = useCallback(() => {
-    syncGraphFromBackend();
-  }, [syncGraphFromBackend]);
 
   const handleApiStart = useCallback(async () => {
     try {
@@ -760,7 +619,7 @@ function App() {
       setErrorBanner(e.message);
       setMessages(m => [...m, { role: 'assistant', text: '[errore: ' + e.message + ']' }]);
     }
-  }, [userId, interviewCompleted, maybeStartBlock, visualGerminate]);
+  }, [userId, interviewCompleted, maybeStartBlock, syncGraphFromBackend]);
 
   const handleApiModalContinue = useCallback(() => {
     const wasFinal = !!modal?.isFinal;
@@ -811,11 +670,6 @@ function App() {
       if (g) g.startGenesisPhase3();
     }, 7000);
 
-    if (DEMO_MODE) {
-      setTimeout(finishGenesis, 12500);
-      return;
-    }
-
     if (!userId) { finishGenesis(); return; }
     try {
       const r = await window.API.generateProfile(userId);
@@ -836,26 +690,16 @@ function App() {
   }, []);
 
   // ========================================================================
-  //                  ROUTING (demo vs api)
+  //                            ROUTING
   // ========================================================================
 
   const handleStart = () => {
     if (transitionLockRef.current) return;
     transitionLockRef.current = true;
-    if (DEMO_MODE) {
-      setScreen('onboarding');
-      setTimeout(() => { transitionLockRef.current = false; }, 300);
-    } else {
-      handleApiStart().finally(() => { transitionLockRef.current = false; });
-    }
+    handleApiStart().finally(() => { transitionLockRef.current = false; });
   };
 
   const handleResume = useCallback(async () => {
-    if (DEMO_MODE) {
-      setScreen('colloquio');
-      setTimeout(() => applyStep(0), 100);
-      return;
-    }
     let uid = window.API.getUserId();
     if (!uid) {
       uid = window.prompt('Inserisci il tuo user_id (UUID):');
@@ -875,110 +719,20 @@ function App() {
       setTyping(false);
       setErrorBanner(e.message);
     }
-  }, [applyStep, maybeStartBlock, syncGraphFromBackend]);
+  }, [maybeStartBlock, syncGraphFromBackend]);
 
   const handleOnboardingDone = () => {
     if (transitionLockRef.current) return;
     transitionLockRef.current = true;
-    if (DEMO_MODE) {
-      setScreen('colloquio');
-      setTimeout(() => { applyStep(0); transitionLockRef.current = false; }, 200);
-    } else {
-      handleApiOnboardingDone().finally(() => { transitionLockRef.current = false; });
-    }
+    handleApiOnboardingDone().finally(() => { transitionLockRef.current = false; });
   };
 
   const handleSubmit = (text) => {
-    if (DEMO_MODE) return;
     handleApiSubmit(text);
-  };
-
-  const handleNextDemoBar = () => {
-    if (!DEMO_MODE) return;
-    if (screen === 'landing') { setScreen('onboarding'); return; }
-    if (screen === 'onboarding') {
-      setScreen('colloquio');
-      setTimeout(() => applyStep(0), 200);
-      return;
-    }
-    if (screen === 'colloquio') {
-      if (modal) { handleModalContinue(); return; }
-      if (demoIx + 1 < demoTotal) applyStep(demoIx + 1);
-      else startGenesis();
-      return;
-    }
-  };
-
-  const handlePrev = () => {
-    if (screen === 'profilo') { setScreen('genesi'); return; }
-    if (screen === 'genesi') { setScreen('colloquio'); return; }
-    if (screen === 'colloquio') {
-      if (DEMO_MODE) {
-        if (demoIx <= 0) { setScreen('onboarding'); setDemoIx(-1); appliedStepsRef.current.clear(); return; }
-        setMessages(m => m.slice(0, -1));
-        appliedStepsRef.current.delete(demoIx);
-        setDemoIx(demoIx - 1);
-        return;
-      } else {
-        setScreen('onboarding');
-        return;
-      }
-    }
-    if (screen === 'onboarding') { setScreen('landing'); return; }
-  };
-
-  const handleSkipScreen = () => {
-    if (!DEMO_MODE) return;
-    if (screen === 'landing') { setScreen('colloquio'); setTimeout(() => fastForwardToBlock(2), 100); return; }
-    if (screen === 'onboarding') { setScreen('colloquio'); setTimeout(() => applyStep(0), 100); return; }
-    if (screen === 'colloquio') { startGenesis(); return; }
-    if (screen === 'genesi') { finishGenesis(); return; }
-  };
-
-  const fastForwardToBlock = (blockIx) => {
-    if (!window.BLOCKS[blockIx]) return;
-    const targetBlock = window.BLOCKS[blockIx].id;
-    let stop = window.DEMO.findIndex(s => s.kind === 'start-block' && s.block === targetBlock);
-    if (stop < 0) stop = window.DEMO.length;
-    let i = 0;
-    const tick = () => {
-      if (i >= stop) return;
-      applyStep(i, { fast: true });
-      i++;
-      setTimeout(tick, 90);
-    };
-    tick();
-  };
-
-  const handleModalContinue = () => {
-    if (!modal) return;
-    if (DEMO_MODE) {
-      const wasFinal = modal.isFinal;
-      setConsolidated(prev => { const n = new Set(prev); n.add(modal.block); return n; });
-      setModal(null);
-      if (wasFinal) { startGenesis(); return; }
-      setTimeout(() => applyStep(demoIx + 1), 600);
-    } else {
-      handleApiModalContinue();
-    }
-  };
-  const handleModalPause = () => {
-    if (DEMO_MODE) { setModal(null); }
-    else { handleApiModalPause(); }
-  };
-  const handleModalStop = () => {
-    if (DEMO_MODE) {
-      setConsolidated(prev => { const n = new Set(prev); n.add(modal.block); return n; });
-      setModal(null);
-      startGenesis();
-    } else {
-      handleApiModalStop();
-    }
   };
 
   const handleReset = () => {
     setScreen('landing');
-    setDemoIx(-1);
     setMessages([]);
     setActiveBlock(null);
     setActiveSection(null);
@@ -990,22 +744,15 @@ function App() {
     setSelectedNode(null);
     setErrorBanner(null);
     lastBlockRef.current = null;
-    appliedStepsRef.current.clear();
     transitionLockRef.current = false;
     setInterviewCompleted(false);
     if (graphRef.current) graphRef.current.resetToSeed();
-    if (!DEMO_MODE) {
-      window.API.setUserId(null);
-      setUserId(null);
-      setHasExistingSession(false);
-    }
+    window.API.setUserId(null);
+    setUserId(null);
+    setHasExistingSession(false);
   };
 
   const handleDownload = () => {
-    if (DEMO_MODE) {
-      alert('In modalità demo il file non viene generato. Avvia il backend e visita la pagina senza ?demo=1 per scaricare un vero SKILL.md.');
-      return;
-    }
     if (!userId) return;
     window.location.href = window.API.downloadUrl(userId);
   };
@@ -1019,14 +766,6 @@ function App() {
       alert('Copia manualmente: ' + path);
     }
   };
-
-  const screenLabel = {
-    landing: 'S1 LANDING',
-    onboarding: 'S2 ONBOARDING',
-    colloquio: 'S3 COLLOQUIO',
-    genesi: 'S7 GENESIS',
-    profilo: 'S8 PROFILE',
-  }[screen];
 
   return (
     <>
@@ -1043,17 +782,17 @@ function App() {
         }}>{errorBanner}</div>
       )}
 
-      {screen === 'landing'    && <Landing    onStart={handleStart} onResume={handleResume} hasExistingSession={hasExistingSession || DEMO_MODE} mode={backendMode} onChangeMode={handleChangeMode} apiKey={apiKey} onSaveApiKey={handleSaveApiKey} onClearApiKey={handleClearApiKey} />}
+      {screen === 'landing'    && <Landing    onStart={handleStart} onResume={handleResume} hasExistingSession={hasExistingSession} apiKey={apiKey} onSaveApiKey={handleSaveApiKey} onClearApiKey={handleClearApiKey} />}
       {screen === 'onboarding' && <Onboarding onDone={handleOnboardingDone} />}
 
       {screen === 'colloquio' && (
         <>
           <div className="session-meta">
-            <span className="mono"><span className="pulse"></span>profilai{DEMO_MODE ? ' · demo' : ''} · {blockLabel} · {sectionLabel} · TURN {fmt2(turn)}</span>
+            <span className="mono"><span className="pulse"></span>profilai · {blockLabel} · {sectionLabel} · TURN {fmt2(turn)}</span>
             <BlockDots currentBlockId={activeBlock} consolidatedSet={consolidated} />
           </div>
           <div className="session-tools">
-            <button className="tool-btn" title="pausa" onClick={() => !DEMO_MODE && handleApiModalPause()}>
+            <button className="tool-btn" title="pausa" onClick={() => handleApiModalPause()}>
               <svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10"/><rect x="9" y="3" width="3" height="10"/></svg>
             </button>
             <button className="tool-btn" title="info"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3"><circle cx="8" cy="8" r="6"/><path d="M8 11 V7 M8 5.2 V5"/></svg></button>
@@ -1065,7 +804,7 @@ function App() {
             turn={turn}
             typing={typing}
             paused={!!modal || interviewCompleted}
-            readOnly={DEMO_MODE || interviewCompleted}
+            readOnly={interviewCompleted}
             onSubmit={handleSubmit}
           />
           <HoverCallout node={hoverNode} />
@@ -1098,24 +837,11 @@ function App() {
           block={modal.block}
           summary={modal.summary}
           isFinal={modal.isFinal}
-          onContinue={handleModalContinue}
-          onPause={handleModalPause}
-          onStop={handleModalStop}
+          onContinue={handleApiModalContinue}
+          onPause={handleApiModalPause}
+          onStop={handleApiModalStop}
         />
       )}
-
-      <DemoBar
-        step={Math.max(0, demoIx)}
-        total={demoTotal}
-        screen={screenLabel}
-        screenKey={screen}
-        demoIx={demoIx}
-        onPrev={handlePrev}
-        onNext={handleNextDemoBar}
-        onSkipScreen={handleSkipScreen}
-        onReset={handleReset}
-        hideStep={!DEMO_MODE}
-      />
     </>
   );
 }

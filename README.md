@@ -48,11 +48,7 @@ mai una key propria per le chiamate degli utenti: chi ospita un'istanza pubblica
 paga per gli altri. La variabile `ANTHROPIC_API_KEY` in `.env` è **opzionale** e serve
 soltanto agli script CLI (`python -m scripts.demo_interview --real`).
 
-### Provare senza spendere
-
-Nel file `.env` imposta `MOCK_LLM=true`: il backend usa un client fittizio con risposte preconfezionate (costo $0), utile per testare la UI e il wiring senza chiamare l'API.
-
-### Costo reale
+### Costo
 
 Un colloquio completo costa **~$0.95** (con prompt caching attivo). C'è una soglia di blocco a `$2.0`/colloquio configurabile con `COST_ALERT_USD_PER_INTERVIEW`.
 
@@ -65,7 +61,6 @@ Un colloquio completo costa **~$0.95** (con prompt caching attivo). C'è una sog
 | `STORAGE_PATH` | `./storage/skills` | Dove vengono salvati i `SKILL.md` |
 | `ENCRYPTION_KEY_BASE64` | *(auto-generata)* | 32 byte base64. **In produzione** gestire via KMS/vault |
 | `COST_ALERT_USD_PER_INTERVIEW` | `2.0` | Soglia di blocco per colloquio |
-| `MOCK_LLM` | `false` | `true` = client fittizio, costo $0 |
 
 La chiave di crittografia, se non fornita, viene generata automaticamente al primo avvio in `storage/data/.encryption_key` (mai committata).
 

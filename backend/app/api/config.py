@@ -1,11 +1,8 @@
-"""Endpoint per leggere/cambiare la modalità del backend (mock vs API reale) a runtime.
+"""Endpoint di configurazione lato client.
 
-Permette al frontend di scegliere dalla landing se usare:
-  - mock=true  → MockLLMClient (risposte canned, costo $0)
-  - mock=false → AsyncAnthropic reale (richiede ANTHROPIC_API_KEY valida)
-
-Il valore default al boot è preso da settings.mock_llm (env MOCK_LLM).
-La modifica via POST è in-memory: si perde al restart del server.
+Espone solo la validazione della API key dell'utente (BYOK): il client invia la
+propria key nell'header e verifica che sia valida prima di iniziare un colloquio.
+La key non viene mai salvata né loggata.
 """
 
 import logging
@@ -15,35 +12,15 @@ from fastapi import APIRouter, Header
 from pydantic import BaseModel
 
 from app.core.settings import settings
-from app.llm.client import get_mock_mode, set_mock_mode
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/config", tags=["config"])
 
 
-class ModeResponse(BaseModel):
-    mock: bool
-
-
-class ModeRequest(BaseModel):
-    mock: bool
-
-
 class ValidateKeyResponse(BaseModel):
     valid: bool
     detail: str | None = None
-
-
-@router.get("/mode", response_model=ModeResponse)
-async def read_mode() -> ModeResponse:
-    return ModeResponse(mock=get_mock_mode())
-
-
-@router.post("/mode", response_model=ModeResponse)
-async def write_mode(payload: ModeRequest) -> ModeResponse:
-    set_mock_mode(payload.mock)
-    return ModeResponse(mock=get_mock_mode())
 
 
 @router.post("/validate-key", response_model=ValidateKeyResponse)
@@ -52,11 +29,8 @@ async def validate_key(
 ) -> ValidateKeyResponse:
     """Verifica che la key dell'utente sia valida con una chiamata minima.
 
-    La key non viene salvata né loggata. In mock mode è sempre valida (non serve).
+    La key non viene salvata né loggata.
     """
-    if get_mock_mode():
-        return ValidateKeyResponse(valid=True, detail="modalità test: nessuna key necessaria")
-
     key = (x_anthropic_api_key or "").strip()
     if not key:
         return ValidateKeyResponse(valid=False, detail="Nessuna API key fornita.")
